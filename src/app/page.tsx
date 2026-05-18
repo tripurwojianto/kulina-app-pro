@@ -1036,7 +1036,7 @@ export default function Home() {
 
         {/* Desktop Footer - Hanya muncul di desktop */}
         <footer className="hidden md:flex border-t mt-12 pt-8 pb-6 bg-muted/30">
-          <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-3 gap-8">
               {/* Brand & Copyright */}
               <div>
