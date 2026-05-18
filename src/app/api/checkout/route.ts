@@ -28,19 +28,27 @@ export async function POST(request: NextRequest) {
       }
     })
 
-    // Get WhatsApp number from settings
-    const setting = await db.setting.findUnique({
-      where: { key: 'whatsapp_number' }
-    })
+    // Get admin's WhatsApp number
+    const admin = await (db as any).admin.findFirst()
 
-    if (!setting) {
+    if (!admin) {
       return NextResponse.json(
-        { error: 'WhatsApp number not configured' },
-        { status: 400 }
+        { error: 'Admin not configured' },
+        { status: 404 }
       )
     }
 
-    const whatsappNumber = setting.value
+    const whatsappNumber = admin.whatsappNumber
+
+    if (!whatsappNumber) {
+      return NextResponse.json(
+        {
+          error: 'WhatsApp number not configured',
+          message: 'Please configure your WhatsApp number in Admin Settings > Profile'
+        },
+        { status: 400 }
+      )
+    }
 
     // Format message for WhatsApp
     let message = `🍽️ *New Order Received*\n\n`

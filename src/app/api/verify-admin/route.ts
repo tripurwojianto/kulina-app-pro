@@ -27,6 +27,7 @@ export async function POST(request: NextRequest) {
           password: hashedPassword,
           storeName: 'FoodOrder',
           faviconUrl: '',
+          whatsappNumber: '6288973266752',
           plan: 'rintisan'
         }
       })

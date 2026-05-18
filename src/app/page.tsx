@@ -184,7 +184,8 @@ export default function Home() {
     const [profileData, setProfileData] = useState({
       storeName: adminSettings?.storeName || 'FoodOrder',
       email: adminSettings?.email || 'admin@foodorder.com',
-      faviconUrl: adminSettings?.faviconUrl || ''
+      faviconUrl: adminSettings?.faviconUrl || '',
+      whatsappNumber: adminSettings?.whatsappNumber || '6288973266752'
     })
     const [savingProfile, setSavingProfile] = useState(false)
     
@@ -551,6 +552,20 @@ export default function Home() {
                       Enter a URL to use as your website favicon (recommended: 32x32 or 16x16 PNG/ICO)
                     </p>
                   </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">WhatsApp Number *</label>
+                    <input
+                      type="tel"
+                      required
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.whatsappNumber}
+                      onChange={(e) => setProfileData({ ...profileData, whatsappNumber: e.target.value })}
+                      placeholder="628123456789"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Enter your WhatsApp number to receive orders (format: 628123456789, no + or spaces)
+                    </p>
+                  </div>
                   {profileData.faviconUrl && (
                     <div className="flex items-center gap-3 p-3 border rounded-lg bg-muted/50">
                       <img
@@ -636,6 +651,10 @@ export default function Home() {
                   <div className="flex justify-between py-2 border-b">
                     <span className="text-muted-foreground">Store Name:</span>
                     <span className="font-medium">{adminSettings?.storeName || 'Not set'}</span>
+                  </div>
+                  <div className="flex justify-between py-2 border-b">
+                    <span className="text-muted-foreground">WhatsApp:</span>
+                    <span className="font-medium">{adminSettings?.whatsappNumber || 'Not set'}</span>
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-muted-foreground">Favicon:</span>

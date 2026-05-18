@@ -12,6 +12,7 @@ interface AdminAuthContextType {
     storeName?: string
     email?: string
     faviconUrl?: string
+    whatsappNumber?: string
     plan?: string
   } | null
   refreshAdminSettings: () => Promise<void>
@@ -26,6 +27,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     storeName?: string
     email?: string
     faviconUrl?: string
+    whatsappNumber?: string
     plan?: string
   } | null>(null)
 

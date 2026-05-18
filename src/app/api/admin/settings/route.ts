@@ -17,6 +17,7 @@ export async function GET() {
           password: hashedPassword,
           storeName: 'FoodOrder',
           faviconUrl: '',
+          whatsappNumber: '6288973266752',
           plan: 'rintisan'
         }
       })
@@ -27,6 +28,7 @@ export async function GET() {
       email: admin.email,
       storeName: admin.storeName,
       faviconUrl: admin.faviconUrl,
+      whatsappNumber: admin.whatsappNumber,
       plan: admin.plan || 'rintisan'
     } : null
     
@@ -44,7 +46,7 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { email, storeName, faviconUrl } = body
+    const { email, storeName, faviconUrl, whatsappNumber } = body
 
     const admin = await (db as any).admin.findFirst()
     if (!admin) {
@@ -59,7 +61,8 @@ export async function POST(request: NextRequest) {
       data: {
         email: email || admin.email,
         storeName: storeName !== undefined ? storeName : admin.storeName,
-        faviconUrl: faviconUrl !== undefined ? faviconUrl : admin.faviconUrl
+        faviconUrl: faviconUrl !== undefined ? faviconUrl : admin.faviconUrl,
+        whatsappNumber: whatsappNumber !== undefined ? whatsappNumber : admin.whatsappNumber
       }
     })
 
@@ -68,6 +71,7 @@ export async function POST(request: NextRequest) {
       email: updatedAdmin.email,
       storeName: updatedAdmin.storeName,
       faviconUrl: updatedAdmin.faviconUrl,
+      whatsappNumber: updatedAdmin.whatsappNumber,
       plan: updatedAdmin.plan || 'rintisan'
     } : null
     
