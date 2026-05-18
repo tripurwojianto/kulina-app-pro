@@ -890,15 +890,14 @@ export default function Home() {
       {/* Content */}
       <div className="container mx-auto px-4 py-6 md:py-6">
         {view === 'products' && (
-          <>
-
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Image Carousel */}
             <div className="mb-6">
               <ImageCarousel />
             </div>
 
             {/* Category Filter */}
-            <div className="flex gap-2 overflow-x-auto pb-4 mb-4 -mx-4 px-4">
+            <div className="flex gap-2 overflow-x-auto pb-4 mb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
               {categories.map((category) => (
                 <Button
                   key={category}
@@ -931,7 +930,7 @@ export default function Home() {
                 <p className="text-muted-foreground">No products available</p>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {filteredProducts.map((product) => {
                   const cartItem = items.find(item => item.id === product.id)
                   return (
@@ -989,7 +988,7 @@ export default function Home() {
                 })}
               </div>
             )}
-          </>
+          </div>
         )}
 
         {view === 'search' && (
