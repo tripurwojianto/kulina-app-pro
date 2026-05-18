@@ -6,7 +6,7 @@ import { useAdminAuth } from '@/contexts/AdminAuthContext'
 import { useCartStore } from '@/store/cart'
 import { ShoppingCart, Menu as MenuIcon, Search, Clipboard, Store, Settings } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -145,6 +145,10 @@ export function BottomNavigation() {
               </button>
             </SheetTrigger>
             <SheetContent className="w-full">
+              <SheetHeader>
+                <SheetTitle className="sr-only">Menu Navigasi KulinaApp</SheetTitle>
+                <SheetDescription className="sr-only">Pilihan menu dan navigasi aplikasi</SheetDescription>
+              </SheetHeader>
               <h2 className="text-lg font-semibold mb-4">Shopping Cart</h2>
               <CartContent />
             </SheetContent>
