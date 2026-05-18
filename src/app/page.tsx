@@ -710,11 +710,11 @@ export default function Home() {
               const cartItem = items.find(item => item.id === product.id)
               return (
                 <Card key={product.id} className="overflow-hidden">
-                  <div className="relative">
+                  <div className="relative md:aspect-[4/3]">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-32 object-cover"
+                      className="w-full h-32 md:h-full object-cover"
                     />
                     <Badge className="absolute top-2 right-2 bg-green-600">
                       {product.category}
@@ -936,11 +936,11 @@ export default function Home() {
                   const cartItem = items.find(item => item.id === product.id)
                   return (
                     <Card key={product.id} className="overflow-hidden">
-                      <div className="relative">
+                      <div className="relative md:aspect-[4/3]">
                         <img
                           src={product.image}
                           alt={product.name}
-                          className="w-full h-32 object-cover"
+                          className="w-full h-32 md:h-full object-cover"
                         />
                         <Badge className="absolute top-2 right-2 bg-green-600">
                           {product.category}
