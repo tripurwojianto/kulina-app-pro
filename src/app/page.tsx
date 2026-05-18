@@ -876,8 +876,19 @@ export default function Home() {
 
   return (
     <>
+      {/* Mobile Header - Hanya muncul di mobile, ikut tergulir saat scroll */}
+      <header className="md:hidden bg-background border-b">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-center h-14">
+            <span className="text-lg font-bold text-green-600">
+              FoodOrder
+            </span>
+          </div>
+        </div>
+      </header>
+
       {/* Content */}
-      <div className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 py-6 md:py-6">
         {view === 'products' && (
           <>
 
@@ -1023,6 +1034,49 @@ export default function Home() {
             <AdminPanel />
           </div>
         )}
+
+        {/* Desktop Footer - Hanya muncul di desktop */}
+        <footer className="hidden md:flex border-t mt-12 pt-8 pb-6 bg-muted/30">
+          <div className="container mx-auto px-6">
+            <div className="grid grid-cols-3 gap-8">
+              {/* Brand & Copyright */}
+              <div>
+                <h3 className="text-lg font-bold text-green-600 mb-3">FoodOrder</h3>
+                <p className="text-sm text-muted-foreground">
+                  Order your favorite food directly from local restaurants. No marketplace fees!
+                </p>
+                <p className="text-xs text-muted-foreground mt-4">
+                  © {new Date().getFullYear()} KulinaApp. All rights reserved.
+                </p>
+              </div>
+
+              {/* Business Hours */}
+              <div>
+                <h4 className="font-semibold mb-3">Business Hours</h4>
+                <div className="text-sm text-muted-foreground space-y-2">
+                  <div className="flex justify-between">
+                    <span>Monday - Friday</span>
+                    <span>10:00 - 22:00</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Saturday - Sunday</span>
+                    <span>09:00 - 23:00</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contact Info */}
+              <div>
+                <h4 className="font-semibold mb-3">Contact Us</h4>
+                <div className="text-sm text-muted-foreground space-y-2">
+                  <p>📱 WhatsApp: 6288973266752</p>
+                  <p>📧 Email: admin@foodorder.com</p>
+                  <p>📍 Jakarta, Indonesia</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
       </div>
     </>
   )
