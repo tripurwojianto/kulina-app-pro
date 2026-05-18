@@ -18,6 +18,14 @@ interface AdminAuthContextType {
     fontColor?: string
     backgroundColor?: string
     accentColor?: string
+    logoUrl?: string
+    storeAddress?: string
+    googleMapsUrl?: string
+    businessHours?: string
+    instagramUrl?: string
+    tiktokUrl?: string
+    facebookUrl?: string
+    youtubeUrl?: string
     plan?: string
   } | null
   refreshAdminSettings: () => Promise<void>
@@ -38,6 +46,14 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     fontColor?: string
     backgroundColor?: string
     accentColor?: string
+    logoUrl?: string
+    storeAddress?: string
+    googleMapsUrl?: string
+    businessHours?: string
+    instagramUrl?: string
+    tiktokUrl?: string
+    facebookUrl?: string
+    youtubeUrl?: string
     plan?: string
   } | null>(null)
 

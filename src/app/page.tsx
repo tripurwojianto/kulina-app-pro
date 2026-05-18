@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useCartStore } from '@/store/cart'
-import { Menu as MenuIcon, Search, Clipboard, Store, Info } from 'lucide-react'
+import { Menu as MenuIcon, Search, Clipboard, Store, Info, Instagram, Facebook, Youtube, Music, MapPin, Phone, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -23,7 +23,7 @@ interface Product {
 
 export default function Home() {
   const { view, setView } = useNavigation()
-  const { logout: adminLogout } = useAdminAuth()
+  const { logout: adminLogout, adminSettings } = useAdminAuth()
   const [products, setProducts] = useState<Product[]>([])
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
@@ -190,7 +190,15 @@ export default function Home() {
       primaryColor: adminSettings?.primaryColor || '#16a34a',
       fontColor: adminSettings?.fontColor || '#1f2937',
       backgroundColor: adminSettings?.backgroundColor || '#ffffff',
-      accentColor: adminSettings?.accentColor || '#22c55e'
+      accentColor: adminSettings?.accentColor || '#22c55e',
+      logoUrl: adminSettings?.logoUrl || '',
+      storeAddress: adminSettings?.storeAddress || '',
+      googleMapsUrl: adminSettings?.googleMapsUrl || '',
+      businessHours: adminSettings?.businessHours || '',
+      instagramUrl: adminSettings?.instagramUrl || '',
+      tiktokUrl: adminSettings?.tiktokUrl || '',
+      facebookUrl: adminSettings?.facebookUrl || '',
+      youtubeUrl: adminSettings?.youtubeUrl || ''
     })
     const [savingProfile, setSavingProfile] = useState(false)
     
@@ -656,6 +664,121 @@ export default function Home() {
                       />
                     </div>
                   </div>
+
+                  <div className="border-t pt-4 mt-4">
+                    <h4 className="font-semibold mb-4 text-sm uppercase text-muted-foreground">Store Information</h4>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Logo URL</label>
+                    <input
+                      type="url"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.logoUrl}
+                      onChange={(e) => setProfileData({ ...profileData, logoUrl: e.target.value })}
+                      placeholder="https://example.com/logo.png"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Enter your store logo URL. Used in header branding and store page.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Store Address</label>
+                    <textarea
+                      rows={2}
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.storeAddress}
+                      onChange={(e) => setProfileData({ ...profileData, storeAddress: e.target.value })}
+                      placeholder="Jl. Example No. 123, Jakarta"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Your store address. Will appear in footer and store page.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Google Maps URL</label>
+                    <input
+                      type="url"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.googleMapsUrl}
+                      onChange={(e) => setProfileData({ ...profileData, googleMapsUrl: e.target.value })}
+                      placeholder="https://maps.google.com/..."
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Link to your location on Google Maps.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Business Hours</label>
+                    <textarea
+                      rows={2}
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.businessHours}
+                      onChange={(e) => setProfileData({ ...profileData, businessHours: e.target.value })}
+                      placeholder="Monday - Friday : 09:00 - 21:00&#10;Saturday - Sunday : 10:00 - 22:00"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Enter your business hours. Will appear in footer.
+                    </p>
+                  </div>
+
+                  <div className="border-t pt-4 mt-4">
+                    <h4 className="font-semibold mb-4 text-sm uppercase text-muted-foreground">Social Media</h4>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Instagram URL</label>
+                    <input
+                      type="url"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.instagramUrl}
+                      onChange={(e) => setProfileData({ ...profileData, instagramUrl: e.target.value })}
+                      placeholder="https://instagram.com/yourstore"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Your Instagram profile URL.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">TikTok URL</label>
+                    <input
+                      type="url"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.tiktokUrl}
+                      onChange={(e) => setProfileData({ ...profileData, tiktokUrl: e.target.value })}
+                      placeholder="https://tiktok.com/@yourstore"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Your TikTok profile URL.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Facebook URL (Optional)</label>
+                    <input
+                      type="url"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.facebookUrl}
+                      onChange={(e) => setProfileData({ ...profileData, facebookUrl: e.target.value })}
+                      placeholder="https://facebook.com/yourstore"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">YouTube URL (Optional)</label>
+                    <input
+                      type="url"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.youtubeUrl}
+                      onChange={(e) => setProfileData({ ...profileData, youtubeUrl: e.target.value })}
+                      placeholder="https://youtube.com/@yourchannel"
+                    />
+                  </div>
+
                   {profileData.faviconUrl && (
                     <div className="flex items-center gap-3 p-3 border rounded-lg bg-muted/50">
                       <img
@@ -667,6 +790,20 @@ export default function Home() {
                         }}
                       />
                       <span className="text-sm text-muted-foreground">Favicon Preview</span>
+                    </div>
+                  )}
+
+                  {profileData.logoUrl && (
+                    <div className="flex items-center gap-3 p-3 border rounded-lg bg-muted/50">
+                      <img
+                        src={profileData.logoUrl}
+                        alt="Logo preview"
+                        className="w-12 h-12 object-contain"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = 'none'
+                        }}
+                      />
+                      <span className="text-sm text-muted-foreground">Logo Preview</span>
                     </div>
                   )}
                   <Button type="submit" disabled={savingProfile} className="w-full">
@@ -902,12 +1039,25 @@ export default function Home() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="h-16 w-16 bg-green-600 rounded-full flex items-center justify-center">
-                <Store className="h-8 w-8 text-white" />
-              </div>
+              {adminSettings?.logoUrl ? (
+                <img
+                  src={adminSettings.logoUrl}
+                  alt={adminSettings.storeName || 'Store Logo'}
+                  className="h-16 w-16 object-contain rounded-lg"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = 'none'
+                  }}
+                />
+              ) : (
+                <div className="h-16 w-16 bg-green-600 rounded-full flex items-center justify-center">
+                  <Store className="h-8 w-8 text-white" />
+                </div>
+              )}
               <div>
-                <h2 className="text-xl font-bold">FoodOrder</h2>
-                <p className="text-sm text-muted-foreground">Delicious Indonesian Cuisine</p>
+                <h2 className="text-xl font-bold">{adminSettings?.storeName || 'FoodOrder'}</h2>
+                <p className="text-sm text-muted-foreground">
+                  {adminSettings?.tagline || 'Delicious Indonesian Cuisine'}
+                </p>
               </div>
             </div>
 
@@ -918,32 +1068,116 @@ export default function Home() {
                   About Us
                 </h3>
                 <p className="text-sm text-muted-foreground mt-2">
-                  We serve authentic Indonesian dishes made with fresh ingredients and traditional recipes.
-                  Order directly and enjoy your favorite meals!
+                  {adminSettings?.tagline || 'We serve authentic Indonesian dishes made with fresh ingredients and traditional recipes. Order directly and enjoy your favorite meals!'}
                 </p>
               </div>
 
+              {adminSettings?.storeAddress && (
+                <div>
+                  <h3 className="font-semibold mb-2">Address</h3>
+                  <p className="text-sm text-muted-foreground flex items-center gap-2">
+                    <MapPin className="h-4 w-4" />
+                    {adminSettings.storeAddress}
+                  </p>
+                  {adminSettings.googleMapsUrl && (
+                    <a
+                      href={adminSettings.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-2 text-sm text-green-600 hover:text-green-700 font-medium"
+                    >
+                      <MapPin className="h-4 w-4" />
+                      View on Google Maps
+                    </a>
+                  )}
+                </div>
+              )}
+
               <div>
                 <h3 className="font-semibold mb-2">Business Hours</h3>
-                <div className="text-sm text-muted-foreground space-y-1">
-                  <div className="flex justify-between">
-                    <span>Monday - Friday</span>
-                    <span>10:00 - 22:00</span>
+                {adminSettings?.businessHours ? (
+                  <div className="text-sm text-muted-foreground whitespace-pre-line">
+                    {adminSettings.businessHours}
                   </div>
-                  <div className="flex justify-between">
-                    <span>Saturday - Sunday</span>
-                    <span>09:00 - 23:00</span>
+                ) : (
+                  <div className="text-sm text-muted-foreground space-y-1">
+                    <div className="flex justify-between">
+                      <span>Monday - Friday</span>
+                      <span>10:00 - 22:00</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Saturday - Sunday</span>
+                      <span>09:00 - 23:00</span>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               <div>
                 <h3 className="font-semibold mb-2">Contact Information</h3>
                 <div className="text-sm text-muted-foreground space-y-1">
-                  <p>📱 WhatsApp: 6281234567890</p>
-                  <p>📍 Address: 123 Food Street, Jakarta</p>
+                  <p className="flex items-center gap-2">
+                    <Phone className="h-4 w-4" />
+                    WhatsApp: {adminSettings?.whatsappNumber || '6281234567890'}
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Mail className="h-4 w-4" />
+                    Email: {adminSettings?.email || 'admin@foodorder.com'}
+                  </p>
                 </div>
               </div>
+
+              {(adminSettings?.instagramUrl || adminSettings?.tiktokUrl || adminSettings?.facebookUrl || adminSettings?.youtubeUrl) && (
+                <div>
+                  <h3 className="font-semibold mb-3">Follow Us</h3>
+                  <div className="flex gap-4">
+                    {adminSettings?.instagramUrl && (
+                      <a
+                        href={adminSettings.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-pink-600 transition-colors"
+                      >
+                        <Instagram className="h-5 w-5" />
+                        Instagram
+                      </a>
+                    )}
+                    {adminSettings?.tiktokUrl && (
+                      <a
+                        href={adminSettings.tiktokUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-black dark:hover:text-white transition-colors"
+                      >
+                        <Music className="h-5 w-5" />
+                        TikTok
+                      </a>
+                    )}
+                    {adminSettings?.facebookUrl && (
+                      <a
+                        href={adminSettings.facebookUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-blue-600 transition-colors"
+                      >
+                        <Facebook className="h-5 w-5" />
+                        Facebook
+                      </a>
+                    )}
+                    {adminSettings?.youtubeUrl && (
+                      <a
+                        href={adminSettings.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-red-600 transition-colors"
+                      >
+                        <Youtube className="h-5 w-5" />
+                        YouTube
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -954,9 +1188,7 @@ export default function Home() {
             <div className="flex flex-wrap gap-2">
               <Badge variant="outline" className="text-sm">Cash</Badge>
               <Badge variant="outline" className="text-sm">Bank Transfer</Badge>
-              <Badge variant="outline" className="text-sm">GoPay</Badge>
-              <Badge variant="outline" className="text-sm">OVO</Badge>
-              <Badge variant="outline" className="text-sm">Dana</Badge>
+              <Badge variant="outline" className="text-sm">WhatsApp Order</Badge>
             </div>
           </CardContent>
         </Card>
@@ -1130,37 +1362,109 @@ export default function Home() {
             <div className="grid grid-cols-3 gap-8">
               {/* Brand & Copyright */}
               <div>
-                <h3 className="text-lg font-bold text-green-600 mb-3">FoodOrder</h3>
-                <p className="text-sm text-muted-foreground">
-                  Order your favorite food directly from local restaurants. No marketplace fees!
+                <h3 className="text-lg font-bold text-green-600 mb-3">
+                  {adminSettings?.storeName || 'FoodOrder'}
+                </h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  {adminSettings?.tagline || 'Order your favorite food directly from local restaurants. No marketplace fees!'}
                 </p>
+                {adminSettings?.storeAddress && (
+                  <p className="text-sm text-muted-foreground mb-4">
+                    <MapPin className="inline-block w-4 h-4 mr-1" />
+                    {adminSettings.storeAddress}
+                  </p>
+                )}
+                <div className="flex gap-4 mt-4">
+                  {adminSettings?.instagramUrl && (
+                    <a
+                      href={adminSettings.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-pink-600 transition-colors"
+                    >
+                      <Instagram className="w-5 h-5" />
+                    </a>
+                  )}
+                  {adminSettings?.tiktokUrl && (
+                    <a
+                      href={adminSettings.tiktokUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-black dark:hover:text-white transition-colors"
+                    >
+                      <Music className="w-5 h-5" />
+                    </a>
+                  )}
+                  {adminSettings?.facebookUrl && (
+                    <a
+                      href={adminSettings.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-blue-600 transition-colors"
+                    >
+                      <Facebook className="w-5 h-5" />
+                    </a>
+                  )}
+                  {adminSettings?.youtubeUrl && (
+                    <a
+                      href={adminSettings.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-red-600 transition-colors"
+                    >
+                      <Youtube className="w-5 h-5" />
+                    </a>
+                  )}
+                </div>
                 <p className="text-xs text-muted-foreground mt-4">
-                  © {new Date().getFullYear()} KulinaApp. All rights reserved.
+                  © {new Date().getFullYear()} {adminSettings?.storeName || 'KulinaApp'}. All rights reserved.
                 </p>
               </div>
 
               {/* Business Hours */}
               <div>
                 <h4 className="font-semibold mb-3">Business Hours</h4>
-                <div className="text-sm text-muted-foreground space-y-2">
-                  <div className="flex justify-between">
-                    <span>Monday - Friday</span>
-                    <span>10:00 - 22:00</span>
+                {adminSettings?.businessHours ? (
+                  <div className="text-sm text-muted-foreground whitespace-pre-line">
+                    {adminSettings.businessHours}
                   </div>
-                  <div className="flex justify-between">
-                    <span>Saturday - Sunday</span>
-                    <span>09:00 - 23:00</span>
+                ) : (
+                  <div className="text-sm text-muted-foreground space-y-2">
+                    <div className="flex justify-between">
+                      <span>Monday - Friday</span>
+                      <span>10:00 - 22:00</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Saturday - Sunday</span>
+                      <span>09:00 - 23:00</span>
+                    </div>
                   </div>
-                </div>
+                )}
+                {adminSettings?.googleMapsUrl && (
+                  <a
+                    href={adminSettings.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 text-sm text-green-600 hover:text-green-700 font-medium"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    View on Google Maps
+                  </a>
+                )}
               </div>
 
               {/* Contact Info */}
               <div>
                 <h4 className="font-semibold mb-3">Contact Us</h4>
                 <div className="text-sm text-muted-foreground space-y-2">
-                  <p>📱 WhatsApp: 6288973266752</p>
-                  <p>📧 Email: admin@foodorder.com</p>
-                  <p>📍 Jakarta, Indonesia</p>
+                  <p className="flex items-center gap-2">
+                    <Phone className="w-4 h-4" />
+                    WhatsApp: {adminSettings?.whatsappNumber || '6288973266752'}
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Mail className="w-4 h-4" />
+                    Email: {adminSettings?.email || 'admin@foodorder.com'}
+                  </p>
                 </div>
               </div>
             </div>

@@ -75,6 +75,14 @@ model Admin {
   fontColor     String?
   backgroundColor String?
   accentColor   String?
+  logoUrl       String?
+  storeAddress  String?
+  googleMapsUrl String?
+  businessHours String?
+  instagramUrl  String?
+  tiktokUrl     String?
+  facebookUrl   String?
+  youtubeUrl    String?
   plan          String   @default("rintisan") // rintisan, mandiri, profesional
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt

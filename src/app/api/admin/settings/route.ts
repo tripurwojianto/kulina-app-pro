@@ -23,6 +23,14 @@ export async function GET() {
           fontColor: '#1f2937',
           backgroundColor: '#ffffff',
           accentColor: '#22c55e',
+          logoUrl: '',
+          storeAddress: '',
+          googleMapsUrl: '',
+          businessHours: '',
+          instagramUrl: '',
+          tiktokUrl: '',
+          facebookUrl: '',
+          youtubeUrl: '',
           plan: 'rintisan'
         }
       })
@@ -39,6 +47,14 @@ export async function GET() {
       fontColor: admin.fontColor,
       backgroundColor: admin.backgroundColor,
       accentColor: admin.accentColor,
+      logoUrl: admin.logoUrl,
+      storeAddress: admin.storeAddress,
+      googleMapsUrl: admin.googleMapsUrl,
+      businessHours: admin.businessHours,
+      instagramUrl: admin.instagramUrl,
+      tiktokUrl: admin.tiktokUrl,
+      facebookUrl: admin.facebookUrl,
+      youtubeUrl: admin.youtubeUrl,
       plan: admin.plan || 'rintisan'
     } : null
     
@@ -56,7 +72,25 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { email, storeName, faviconUrl, whatsappNumber, tagline, primaryColor, fontColor, backgroundColor, accentColor } = body
+    const {
+      email,
+      storeName,
+      faviconUrl,
+      whatsappNumber,
+      tagline,
+      primaryColor,
+      fontColor,
+      backgroundColor,
+      accentColor,
+      logoUrl,
+      storeAddress,
+      googleMapsUrl,
+      businessHours,
+      instagramUrl,
+      tiktokUrl,
+      facebookUrl,
+      youtubeUrl
+    } = body
 
     const admin = await (db as any).admin.findFirst()
     if (!admin) {
@@ -77,7 +111,15 @@ export async function POST(request: NextRequest) {
         primaryColor: primaryColor !== undefined ? primaryColor : admin.primaryColor,
         fontColor: fontColor !== undefined ? fontColor : admin.fontColor,
         backgroundColor: backgroundColor !== undefined ? backgroundColor : admin.backgroundColor,
-        accentColor: accentColor !== undefined ? accentColor : admin.accentColor
+        accentColor: accentColor !== undefined ? accentColor : admin.accentColor,
+        logoUrl: logoUrl !== undefined ? logoUrl : admin.logoUrl,
+        storeAddress: storeAddress !== undefined ? storeAddress : admin.storeAddress,
+        googleMapsUrl: googleMapsUrl !== undefined ? googleMapsUrl : admin.googleMapsUrl,
+        businessHours: businessHours !== undefined ? businessHours : admin.businessHours,
+        instagramUrl: instagramUrl !== undefined ? instagramUrl : admin.instagramUrl,
+        tiktokUrl: tiktokUrl !== undefined ? tiktokUrl : admin.tiktokUrl,
+        facebookUrl: facebookUrl !== undefined ? facebookUrl : admin.facebookUrl,
+        youtubeUrl: youtubeUrl !== undefined ? youtubeUrl : admin.youtubeUrl
       }
     })
 
@@ -92,6 +134,14 @@ export async function POST(request: NextRequest) {
       fontColor: updatedAdmin.fontColor,
       backgroundColor: updatedAdmin.backgroundColor,
       accentColor: updatedAdmin.accentColor,
+      logoUrl: updatedAdmin.logoUrl,
+      storeAddress: updatedAdmin.storeAddress,
+      googleMapsUrl: updatedAdmin.googleMapsUrl,
+      businessHours: updatedAdmin.businessHours,
+      instagramUrl: updatedAdmin.instagramUrl,
+      tiktokUrl: updatedAdmin.tiktokUrl,
+      facebookUrl: updatedAdmin.facebookUrl,
+      youtubeUrl: updatedAdmin.youtubeUrl,
       plan: updatedAdmin.plan || 'rintisan'
     } : null
     

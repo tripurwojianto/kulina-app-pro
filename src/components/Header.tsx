@@ -88,7 +88,18 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo/Brand */}
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-green-600">
+            {adminSettings?.logoUrl ? (
+              <img
+                src={adminSettings.logoUrl}
+                alt={adminSettings.storeName || 'Logo'}
+                className="h-8 w-8 object-contain"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = 'none'
+                  ;(e.target as HTMLImageElement).nextElementSibling?.removeAttribute('style')
+                }}
+              />
+            ) : null}
+            <span className="text-xl font-bold text-green-600" style={{ display: adminSettings?.logoUrl ? 'none' : 'block' }}>
               {adminSettings?.storeName || 'FoodOrder'}
             </span>
           </div>
