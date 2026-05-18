@@ -185,7 +185,12 @@ export default function Home() {
       storeName: adminSettings?.storeName || 'FoodOrder',
       email: adminSettings?.email || 'admin@foodorder.com',
       faviconUrl: adminSettings?.faviconUrl || '',
-      whatsappNumber: adminSettings?.whatsappNumber || '6288973266752'
+      whatsappNumber: adminSettings?.whatsappNumber || '6288973266752',
+      tagline: adminSettings?.tagline || 'Delicious Food, Delivered Fast',
+      primaryColor: adminSettings?.primaryColor || '#16a34a',
+      fontColor: adminSettings?.fontColor || '#1f2937',
+      backgroundColor: adminSettings?.backgroundColor || '#ffffff',
+      accentColor: adminSettings?.accentColor || '#22c55e'
     })
     const [savingProfile, setSavingProfile] = useState(false)
     
@@ -565,6 +570,91 @@ export default function Home() {
                     <p className="text-xs text-muted-foreground mt-1">
                       Enter your WhatsApp number to receive orders (format: 628123456789, no + or spaces)
                     </p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Tagline</label>
+                    <input
+                      type="text"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.tagline}
+                      onChange={(e) => setProfileData({ ...profileData, tagline: e.target.value })}
+                      placeholder="Delicious Food, Delivered Fast"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      A short description of your business
+                    </p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Primary Color</label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="color"
+                        className="w-12 h-10 border rounded cursor-pointer"
+                        value={profileData.primaryColor}
+                        onChange={(e) => setProfileData({ ...profileData, primaryColor: e.target.value })}
+                      />
+                      <input
+                        type="text"
+                        className="flex-1 px-3 py-2 border rounded-md"
+                        value={profileData.primaryColor}
+                        onChange={(e) => setProfileData({ ...profileData, primaryColor: e.target.value })}
+                        placeholder="#16a34a"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Font Color</label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="color"
+                        className="w-12 h-10 border rounded cursor-pointer"
+                        value={profileData.fontColor}
+                        onChange={(e) => setProfileData({ ...profileData, fontColor: e.target.value })}
+                      />
+                      <input
+                        type="text"
+                        className="flex-1 px-3 py-2 border rounded-md"
+                        value={profileData.fontColor}
+                        onChange={(e) => setProfileData({ ...profileData, fontColor: e.target.value })}
+                        placeholder="#1f2937"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Background Color</label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="color"
+                        className="w-12 h-10 border rounded cursor-pointer"
+                        value={profileData.backgroundColor}
+                        onChange={(e) => setProfileData({ ...profileData, backgroundColor: e.target.value })}
+                      />
+                      <input
+                        type="text"
+                        className="flex-1 px-3 py-2 border rounded-md"
+                        value={profileData.backgroundColor}
+                        onChange={(e) => setProfileData({ ...profileData, backgroundColor: e.target.value })}
+                        placeholder="#ffffff"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Accent Color</label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="color"
+                        className="w-12 h-10 border rounded cursor-pointer"
+                        value={profileData.accentColor}
+                        onChange={(e) => setProfileData({ ...profileData, accentColor: e.target.value })}
+                      />
+                      <input
+                        type="text"
+                        className="flex-1 px-3 py-2 border rounded-md"
+                        value={profileData.accentColor}
+                        onChange={(e) => setProfileData({ ...profileData, accentColor: e.target.value })}
+                        placeholder="#22c55e"
+                      />
+                    </div>
                   </div>
                   {profileData.faviconUrl && (
                     <div className="flex items-center gap-3 p-3 border rounded-lg bg-muted/50">

@@ -18,6 +18,11 @@ export async function GET() {
           storeName: 'FoodOrder',
           faviconUrl: '',
           whatsappNumber: '6288973266752',
+          tagline: 'Delicious Food, Delivered Fast',
+          primaryColor: '#16a34a',
+          fontColor: '#1f2937',
+          backgroundColor: '#ffffff',
+          accentColor: '#22c55e',
           plan: 'rintisan'
         }
       })
@@ -29,6 +34,11 @@ export async function GET() {
       storeName: admin.storeName,
       faviconUrl: admin.faviconUrl,
       whatsappNumber: admin.whatsappNumber,
+      tagline: admin.tagline,
+      primaryColor: admin.primaryColor,
+      fontColor: admin.fontColor,
+      backgroundColor: admin.backgroundColor,
+      accentColor: admin.accentColor,
       plan: admin.plan || 'rintisan'
     } : null
     
@@ -46,7 +56,7 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { email, storeName, faviconUrl, whatsappNumber } = body
+    const { email, storeName, faviconUrl, whatsappNumber, tagline, primaryColor, fontColor, backgroundColor, accentColor } = body
 
     const admin = await (db as any).admin.findFirst()
     if (!admin) {
@@ -62,7 +72,12 @@ export async function POST(request: NextRequest) {
         email: email || admin.email,
         storeName: storeName !== undefined ? storeName : admin.storeName,
         faviconUrl: faviconUrl !== undefined ? faviconUrl : admin.faviconUrl,
-        whatsappNumber: whatsappNumber !== undefined ? whatsappNumber : admin.whatsappNumber
+        whatsappNumber: whatsappNumber !== undefined ? whatsappNumber : admin.whatsappNumber,
+        tagline: tagline !== undefined ? tagline : admin.tagline,
+        primaryColor: primaryColor !== undefined ? primaryColor : admin.primaryColor,
+        fontColor: fontColor !== undefined ? fontColor : admin.fontColor,
+        backgroundColor: backgroundColor !== undefined ? backgroundColor : admin.backgroundColor,
+        accentColor: accentColor !== undefined ? accentColor : admin.accentColor
       }
     })
 
@@ -72,6 +87,11 @@ export async function POST(request: NextRequest) {
       storeName: updatedAdmin.storeName,
       faviconUrl: updatedAdmin.faviconUrl,
       whatsappNumber: updatedAdmin.whatsappNumber,
+      tagline: updatedAdmin.tagline,
+      primaryColor: updatedAdmin.primaryColor,
+      fontColor: updatedAdmin.fontColor,
+      backgroundColor: updatedAdmin.backgroundColor,
+      accentColor: updatedAdmin.accentColor,
       plan: updatedAdmin.plan || 'rintisan'
     } : null
     

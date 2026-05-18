@@ -13,6 +13,11 @@ interface AdminAuthContextType {
     email?: string
     faviconUrl?: string
     whatsappNumber?: string
+    tagline?: string
+    primaryColor?: string
+    fontColor?: string
+    backgroundColor?: string
+    accentColor?: string
     plan?: string
   } | null
   refreshAdminSettings: () => Promise<void>
@@ -28,6 +33,11 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     email?: string
     faviconUrl?: string
     whatsappNumber?: string
+    tagline?: string
+    primaryColor?: string
+    fontColor?: string
+    backgroundColor?: string
+    accentColor?: string
     plan?: string
   } | null>(null)
 
