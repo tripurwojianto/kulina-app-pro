@@ -1036,162 +1036,176 @@ export default function Home() {
   const StoreInfoView = () => {
     return (
       <div className="space-y-4">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-4 mb-6">
-              {adminSettings?.logoUrl ? (
-                <img
-                  src={adminSettings.logoUrl}
-                  alt={adminSettings.storeName || 'Store Logo'}
-                  className="h-16 w-16 object-contain rounded-lg"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none'
-                  }}
-                />
-              ) : (
-                <div className="h-16 w-16 bg-green-600 rounded-full flex items-center justify-center">
-                  <Store className="h-8 w-8 text-white" />
-                </div>
-              )}
-              <div>
-                <h2 className="text-xl font-bold">{adminSettings?.storeName || 'FoodOrder'}</h2>
-                <p className="text-sm text-muted-foreground">
-                  {adminSettings?.tagline || 'Delicious Indonesian Cuisine'}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <div>
-                <h3 className="font-semibold flex items-center gap-2">
-                  <Info className="h-4 w-4" />
-                  About Us
-                </h3>
-                <p className="text-sm text-muted-foreground mt-2">
-                  {adminSettings?.tagline || 'We serve authentic Indonesian dishes made with fresh ingredients and traditional recipes. Order directly and enjoy your favorite meals!'}
-                </p>
-              </div>
-
-              {adminSettings?.storeAddress && (
+        {adminSettings?.storeName && (
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center gap-4 mb-6">
+                {adminSettings?.logoUrl ? (
+                  <img
+                    src={adminSettings.logoUrl}
+                    alt={adminSettings.storeName || 'Store Logo'}
+                    className="h-16 w-16 object-contain rounded-lg"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = 'none'
+                    }}
+                  />
+                ) : (
+                  <div className="h-16 w-16 bg-green-600 rounded-full flex items-center justify-center">
+                    <Store className="h-8 w-8 text-white" />
+                  </div>
+                )}
                 <div>
-                  <h3 className="font-semibold mb-2">Address</h3>
-                  <p className="text-sm text-muted-foreground flex items-center gap-2">
-                    <MapPin className="h-4 w-4" />
-                    {adminSettings.storeAddress}
-                  </p>
-                  {adminSettings.googleMapsUrl && (
-                    <a
-                      href={adminSettings.googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-2 text-sm text-green-600 hover:text-green-700 font-medium"
-                    >
-                      <MapPin className="h-4 w-4" />
-                      View on Google Maps
-                    </a>
+                  <h2 className="text-xl font-bold">{adminSettings.storeName}</h2>
+                  {adminSettings?.tagline && (
+                    <p className="text-sm text-muted-foreground">
+                      {adminSettings.tagline}
+                    </p>
                   )}
                 </div>
-              )}
+              </div>
 
-              <div>
-                <h3 className="font-semibold mb-2">Business Hours</h3>
-                {adminSettings?.businessHours ? (
-                  <div className="text-sm text-muted-foreground whitespace-pre-line">
-                    {adminSettings.businessHours}
+              <div className="space-y-4">
+                {adminSettings?.tagline && (
+                  <div>
+                    <h3 className="font-semibold flex items-center gap-2">
+                      <Info className="h-4 w-4" />
+                      About Us
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      {adminSettings.tagline}
+                    </p>
                   </div>
-                ) : (
-                  <div className="text-sm text-muted-foreground space-y-1">
-                    <div className="flex justify-between">
-                      <span>Monday - Friday</span>
-                      <span>10:00 - 22:00</span>
+                )}
+
+                {adminSettings?.storeAddress && (
+                  <div>
+                    <h3 className="font-semibold mb-2">Address</h3>
+                    <p className="text-sm text-muted-foreground flex items-center gap-2">
+                      <MapPin className="h-4 w-4" />
+                      {adminSettings.storeAddress}
+                    </p>
+                    {adminSettings.googleMapsUrl && (
+                      <a
+                        href={adminSettings.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-2 text-sm text-green-600 hover:text-green-700 font-medium"
+                      >
+                        <MapPin className="h-4 w-4" />
+                        View on Google Maps
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {adminSettings?.businessHours && (
+                  <div>
+                    <h3 className="font-semibold mb-2">Business Hours</h3>
+                    <div className="text-sm text-muted-foreground whitespace-pre-line">
+                      {adminSettings.businessHours}
                     </div>
-                    <div className="flex justify-between">
-                      <span>Saturday - Sunday</span>
-                      <span>09:00 - 23:00</span>
+                  </div>
+                )}
+
+                {(adminSettings?.whatsappNumber || adminSettings?.email) && (
+                  <div>
+                    <h3 className="font-semibold mb-2">Contact Information</h3>
+                    <div className="text-sm text-muted-foreground space-y-1">
+                      {adminSettings?.whatsappNumber && (
+                        <p className="flex items-center gap-2">
+                          <Phone className="h-4 w-4" />
+                          WhatsApp: {adminSettings.whatsappNumber}
+                        </p>
+                      )}
+                      {adminSettings?.email && (
+                        <p className="flex items-center gap-2">
+                          <Mail className="h-4 w-4" />
+                          Email: {adminSettings.email}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {(adminSettings?.instagramUrl || adminSettings?.tiktokUrl || adminSettings?.facebookUrl || adminSettings?.youtubeUrl) && (
+                  <div>
+                    <h3 className="font-semibold mb-3">Follow Us</h3>
+                    <div className="flex gap-4">
+                      {adminSettings?.instagramUrl && (
+                        <a
+                          href={adminSettings.instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-pink-600 transition-colors"
+                        >
+                          <Instagram className="h-5 w-5" />
+                          Instagram
+                        </a>
+                      )}
+                      {adminSettings?.tiktokUrl && (
+                        <a
+                          href={adminSettings.tiktokUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-black dark:hover:text-white transition-colors"
+                        >
+                          <Music className="h-5 w-5" />
+                          TikTok
+                        </a>
+                      )}
+                      {adminSettings?.facebookUrl && (
+                        <a
+                          href={adminSettings.facebookUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-blue-600 transition-colors"
+                        >
+                          <Facebook className="h-5 w-5" />
+                          Facebook
+                        </a>
+                      )}
+                      {adminSettings?.youtubeUrl && (
+                        <a
+                          href={adminSettings.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-red-600 transition-colors"
+                        >
+                          <Youtube className="h-5 w-5" />
+                          YouTube
+                        </a>
+                      )}
                     </div>
                   </div>
                 )}
               </div>
+            </CardContent>
+          </Card>
+        )}
 
-              <div>
-                <h3 className="font-semibold mb-2">Contact Information</h3>
-                <div className="text-sm text-muted-foreground space-y-1">
-                  <p className="flex items-center gap-2">
-                    <Phone className="h-4 w-4" />
-                    WhatsApp: {adminSettings?.whatsappNumber || '6281234567890'}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Mail className="h-4 w-4" />
-                    Email: {adminSettings?.email || 'admin@foodorder.com'}
-                  </p>
-                </div>
+        {adminSettings?.storeName && (
+          <Card>
+            <CardContent className="p-6">
+              <h3 className="font-semibold mb-3">Payment Methods</h3>
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="outline" className="text-sm">Cash</Badge>
+                <Badge variant="outline" className="text-sm">Bank Transfer</Badge>
+                <Badge variant="outline" className="text-sm">WhatsApp Order</Badge>
               </div>
+            </CardContent>
+          </Card>
+        )}
 
-              {(adminSettings?.instagramUrl || adminSettings?.tiktokUrl || adminSettings?.facebookUrl || adminSettings?.youtubeUrl) && (
-                <div>
-                  <h3 className="font-semibold mb-3">Follow Us</h3>
-                  <div className="flex gap-4">
-                    {adminSettings?.instagramUrl && (
-                      <a
-                        href={adminSettings.instagramUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-pink-600 transition-colors"
-                      >
-                        <Instagram className="h-5 w-5" />
-                        Instagram
-                      </a>
-                    )}
-                    {adminSettings?.tiktokUrl && (
-                      <a
-                        href={adminSettings.tiktokUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-black dark:hover:text-white transition-colors"
-                      >
-                        <Music className="h-5 w-5" />
-                        TikTok
-                      </a>
-                    )}
-                    {adminSettings?.facebookUrl && (
-                      <a
-                        href={adminSettings.facebookUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-blue-600 transition-colors"
-                      >
-                        <Facebook className="h-5 w-5" />
-                        Facebook
-                      </a>
-                    )}
-                    {adminSettings?.youtubeUrl && (
-                      <a
-                        href={adminSettings.youtubeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-red-600 transition-colors"
-                      >
-                        <Youtube className="h-5 w-5" />
-                        YouTube
-                      </a>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <h3 className="font-semibold mb-3">Payment Methods</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="outline" className="text-sm">Cash</Badge>
-              <Badge variant="outline" className="text-sm">Bank Transfer</Badge>
-              <Badge variant="outline" className="text-sm">WhatsApp Order</Badge>
-            </div>
-          </CardContent>
-        </Card>
+        {!adminSettings?.storeName && (
+          <Card>
+            <CardContent className="p-6 text-center">
+              <Store className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <p className="text-sm text-muted-foreground">
+                Store information not available. Please contact the administrator.
+              </p>
+            </CardContent>
+          </Card>
+        )}
       </div>
     )
   }
@@ -1201,9 +1215,19 @@ export default function Home() {
       {/* Mobile Header - Hanya muncul di mobile, ikut tergulir saat scroll */}
       <header className="md:hidden bg-background border-b">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-center h-14">
+          <div className="flex items-center justify-center h-14 gap-2">
+            {adminSettings?.logoUrl ? (
+              <img
+                src={adminSettings.logoUrl}
+                alt={adminSettings.storeName || 'Logo'}
+                className="h-7 w-7 object-contain"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = 'none'
+                }}
+              />
+            ) : null}
             <span className="text-lg font-bold text-green-600">
-              FoodOrder
+              {adminSettings?.storeName || 'FoodOrder'}
             </span>
           </div>
         </div>
@@ -1365,9 +1389,11 @@ export default function Home() {
                 <h3 className="text-lg font-bold text-green-600 mb-3">
                   {adminSettings?.storeName || 'FoodOrder'}
                 </h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {adminSettings?.tagline || 'Order your favorite food directly from local restaurants. No marketplace fees!'}
-                </p>
+                {adminSettings?.tagline && (
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {adminSettings.tagline}
+                  </p>
+                )}
                 {adminSettings?.storeAddress && (
                   <p className="text-sm text-muted-foreground mb-4">
                     <MapPin className="inline-block w-4 h-4 mr-1" />
@@ -1417,56 +1443,51 @@ export default function Home() {
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground mt-4">
-                  © {new Date().getFullYear()} {adminSettings?.storeName || 'KulinaApp'}. All rights reserved.
+                  © {new Date().getFullYear()} {adminSettings?.storeName || 'FoodOrder'}. All rights reserved.
                 </p>
               </div>
 
               {/* Business Hours */}
-              <div>
-                <h4 className="font-semibold mb-3">Business Hours</h4>
-                {adminSettings?.businessHours ? (
+              {adminSettings?.businessHours && (
+                <div>
+                  <h4 className="font-semibold mb-3">Business Hours</h4>
                   <div className="text-sm text-muted-foreground whitespace-pre-line">
                     {adminSettings.businessHours}
                   </div>
-                ) : (
-                  <div className="text-sm text-muted-foreground space-y-2">
-                    <div className="flex justify-between">
-                      <span>Monday - Friday</span>
-                      <span>10:00 - 22:00</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Saturday - Sunday</span>
-                      <span>09:00 - 23:00</span>
-                    </div>
-                  </div>
-                )}
-                {adminSettings?.googleMapsUrl && (
-                  <a
-                    href={adminSettings.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 text-sm text-green-600 hover:text-green-700 font-medium"
-                  >
-                    <MapPin className="w-4 h-4" />
-                    View on Google Maps
-                  </a>
-                )}
-              </div>
+                  {adminSettings?.googleMapsUrl && (
+                    <a
+                      href={adminSettings.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-2 text-sm text-green-600 hover:text-green-700 font-medium"
+                    >
+                      <MapPin className="w-4 h-4" />
+                      View on Google Maps
+                    </a>
+                  )}
+                </div>
+              )}
 
               {/* Contact Info */}
-              <div>
-                <h4 className="font-semibold mb-3">Contact Us</h4>
-                <div className="text-sm text-muted-foreground space-y-2">
-                  <p className="flex items-center gap-2">
-                    <Phone className="w-4 h-4" />
-                    WhatsApp: {adminSettings?.whatsappNumber || '6288973266752'}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Mail className="w-4 h-4" />
-                    Email: {adminSettings?.email || 'admin@foodorder.com'}
-                  </p>
+              {(adminSettings?.whatsappNumber || adminSettings?.email) && (
+                <div>
+                  <h4 className="font-semibold mb-3">Contact Us</h4>
+                  <div className="text-sm text-muted-foreground space-y-2">
+                    {adminSettings?.whatsappNumber && (
+                      <p className="flex items-center gap-2">
+                        <Phone className="w-4 h-4" />
+                        WhatsApp: {adminSettings.whatsappNumber}
+                      </p>
+                    )}
+                    {adminSettings?.email && (
+                      <p className="flex items-center gap-2">
+                        <Mail className="w-4 h-4" />
+                        Email: {adminSettings.email}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </footer>
