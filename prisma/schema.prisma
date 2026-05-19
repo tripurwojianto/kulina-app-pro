@@ -83,6 +83,11 @@ model Admin {
   tiktokUrl     String?
   facebookUrl   String?
   youtubeUrl    String?
+  bankName      String?
+  accountNumber String?
+  accountHolderName String?
+  qrisImageUrl  String?
+  enableCod     Boolean  @default(false)
   plan          String   @default("rintisan") // rintisan, mandiri, profesional
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt

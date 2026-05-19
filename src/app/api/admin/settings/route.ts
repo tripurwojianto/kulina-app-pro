@@ -31,6 +31,11 @@ export async function GET() {
           tiktokUrl: '',
           facebookUrl: '',
           youtubeUrl: '',
+          bankName: '',
+          accountNumber: '',
+          accountHolderName: '',
+          qrisImageUrl: '',
+          enableCod: false,
           plan: 'rintisan'
         }
       })
@@ -55,6 +60,11 @@ export async function GET() {
       tiktokUrl: admin.tiktokUrl,
       facebookUrl: admin.facebookUrl,
       youtubeUrl: admin.youtubeUrl,
+      bankName: admin.bankName,
+      accountNumber: admin.accountNumber,
+      accountHolderName: admin.accountHolderName,
+      qrisImageUrl: admin.qrisImageUrl,
+      enableCod: admin.enableCod || false,
       plan: admin.plan || 'rintisan'
     } : null
     
@@ -89,7 +99,12 @@ export async function POST(request: NextRequest) {
       instagramUrl,
       tiktokUrl,
       facebookUrl,
-      youtubeUrl
+      youtubeUrl,
+      bankName,
+      accountNumber,
+      accountHolderName,
+      qrisImageUrl,
+      enableCod
     } = body
 
     const admin = await (db as any).admin.findFirst()
@@ -119,7 +134,12 @@ export async function POST(request: NextRequest) {
         instagramUrl: instagramUrl !== undefined ? instagramUrl : admin.instagramUrl,
         tiktokUrl: tiktokUrl !== undefined ? tiktokUrl : admin.tiktokUrl,
         facebookUrl: facebookUrl !== undefined ? facebookUrl : admin.facebookUrl,
-        youtubeUrl: youtubeUrl !== undefined ? youtubeUrl : admin.youtubeUrl
+        youtubeUrl: youtubeUrl !== undefined ? youtubeUrl : admin.youtubeUrl,
+        bankName: bankName !== undefined ? bankName : admin.bankName,
+        accountNumber: accountNumber !== undefined ? accountNumber : admin.accountNumber,
+        accountHolderName: accountHolderName !== undefined ? accountHolderName : admin.accountHolderName,
+        qrisImageUrl: qrisImageUrl !== undefined ? qrisImageUrl : admin.qrisImageUrl,
+        enableCod: enableCod !== undefined ? enableCod : admin.enableCod
       }
     })
 
@@ -142,6 +162,11 @@ export async function POST(request: NextRequest) {
       tiktokUrl: updatedAdmin.tiktokUrl,
       facebookUrl: updatedAdmin.facebookUrl,
       youtubeUrl: updatedAdmin.youtubeUrl,
+      bankName: updatedAdmin.bankName,
+      accountNumber: updatedAdmin.accountNumber,
+      accountHolderName: updatedAdmin.accountHolderName,
+      qrisImageUrl: updatedAdmin.qrisImageUrl,
+      enableCod: updatedAdmin.enableCod || false,
       plan: updatedAdmin.plan || 'rintisan'
     } : null
     

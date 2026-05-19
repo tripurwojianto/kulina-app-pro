@@ -62,13 +62,33 @@ export default function Home() {
   }
 
   const CheckoutForm = () => {
+    const { adminSettings } = useAdminAuth()
     const [formData, setFormData] = useState({
       name: '',
       phone: '',
       address: '',
-      paymentMethod: 'cash'
+      paymentMethod: ''
     })
     const [loading, setLoading] = useState(false)
+
+    // Set default payment method based on available options
+    useEffect(() => {
+      if (!formData.paymentMethod) {
+        if (adminSettings?.enableCod) {
+          setFormData(prev => ({ ...prev, paymentMethod: 'cod' }))
+        } else if (adminSettings?.bankName && adminSettings?.accountNumber) {
+          setFormData(prev => ({ ...prev, paymentMethod: 'transfer' }))
+        } else if (adminSettings?.qrisImageUrl) {
+          setFormData(prev => ({ ...prev, paymentMethod: 'qris' }))
+        }
+      }
+    }, [adminSettings])
+
+    const availablePaymentMethods = [
+      ...(adminSettings?.bankName && adminSettings?.accountNumber ? [{ value: 'transfer', label: 'Bank Transfer' }] : []),
+      ...(adminSettings?.qrisImageUrl ? [{ value: 'qris', label: 'QRIS' }] : []),
+      ...(adminSettings?.enableCod ? [{ value: 'cod', label: 'Cash on Delivery' }] : [])
+    ]
 
     const handleSubmit = async (e: React.FormEvent) => {
       e.preventDefault()
@@ -135,19 +155,91 @@ export default function Home() {
             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
           />
         </div>
-        <div>
-          <label className="block text-sm font-medium mb-2">Payment Method *</label>
-          <select
-            required
-            className="w-full px-3 py-2 border rounded-md"
-            value={formData.paymentMethod}
-            onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-          >
-            <option value="cash">Cash on Delivery</option>
-            <option value="transfer">Bank Transfer</option>
-            <option value="ewallet">E-Wallet (GoPay, OVO, Dana)</option>
-          </select>
-        </div>
+
+        {availablePaymentMethods.length > 0 && (
+          <div>
+            <label className="block text-sm font-medium mb-2">Payment Method *</label>
+            <select
+              required
+              className="w-full px-3 py-2 border rounded-md"
+              value={formData.paymentMethod}
+              onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
+            >
+              {availablePaymentMethods.map(method => (
+                <option key={method.value} value={method.value}>
+                  {method.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* Bank Transfer Info */}
+        {formData.paymentMethod === 'transfer' && adminSettings?.bankName && adminSettings?.accountNumber && (
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <h4 className="font-semibold text-sm mb-3 text-blue-900">Bank Transfer Details</h4>
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between items-center">
+                <span className="text-blue-700">Bank:</span>
+                <span className="font-medium text-blue-900">{adminSettings.bankName}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-blue-700">Account Number:</span>
+                <div className="flex items-center gap-2">
+                  <span className="font-medium text-blue-900">{adminSettings.accountNumber}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(adminSettings.accountNumber || '')
+                      alert('Account number copied!')
+                    }}
+                    className="text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div className="flex justify-between items-start">
+                <span className="text-blue-700">Account Holder:</span>
+                <span className="font-medium text-blue-900 text-right">{adminSettings.accountHolderName || '-'}</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* QRIS Info */}
+        {formData.paymentMethod === 'qris' && adminSettings?.qrisImageUrl && (
+          <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+            <h4 className="font-semibold text-sm mb-3 text-green-900">Scan QRIS</h4>
+            <img
+              src={adminSettings.qrisImageUrl}
+              alt="QRIS Payment"
+              className="mx-auto max-w-48 h-auto rounded-lg"
+            />
+            <p className="text-xs text-green-700 mt-2">
+              Scan the QR code to complete payment
+            </p>
+          </div>
+        )}
+
+        {/* COD Info */}
+        {formData.paymentMethod === 'cod' && (
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <h4 className="font-semibold text-sm mb-2 text-yellow-900">Cash on Delivery</h4>
+            <p className="text-sm text-yellow-700">
+              Please prepare the exact amount: <span className="font-bold">Rp{getTotalPrice().toLocaleString()}</span>
+            </p>
+          </div>
+        )}
+
+        {availablePaymentMethods.length === 0 && (
+          <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
+            <p className="text-sm text-red-700">
+              No payment methods available. Please contact the administrator.
+            </p>
+          </div>
+        )}
+
         <div className="border-t pt-4 mt-4">
           <div className="flex justify-between text-lg font-bold mb-4">
             <span>Total</span>
@@ -155,7 +247,7 @@ export default function Home() {
           </div>
           <Button
             type="submit"
-            disabled={loading}
+            disabled={loading || availablePaymentMethods.length === 0}
             className="w-full bg-green-600 hover:bg-green-700"
           >
             {loading ? 'Processing...' : 'Order via WhatsApp'}
@@ -198,7 +290,12 @@ export default function Home() {
       instagramUrl: adminSettings?.instagramUrl || '',
       tiktokUrl: adminSettings?.tiktokUrl || '',
       facebookUrl: adminSettings?.facebookUrl || '',
-      youtubeUrl: adminSettings?.youtubeUrl || ''
+      youtubeUrl: adminSettings?.youtubeUrl || '',
+      bankName: adminSettings?.bankName || '',
+      accountNumber: adminSettings?.accountNumber || '',
+      accountHolderName: adminSettings?.accountHolderName || '',
+      qrisImageUrl: adminSettings?.qrisImageUrl || '',
+      enableCod: adminSettings?.enableCod || false
     })
     const [savingProfile, setSavingProfile] = useState(false)
     
@@ -779,6 +876,102 @@ export default function Home() {
                     />
                   </div>
 
+                  <div className="border-t pt-4 mt-4">
+                    <h4 className="font-semibold mb-4 text-sm uppercase text-muted-foreground">Payment Settings</h4>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Bank Name</label>
+                    <input
+                      type="text"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.bankName}
+                      onChange={(e) => setProfileData({ ...profileData, bankName: e.target.value })}
+                      placeholder="BCA / BRI / Mandiri / BNI"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Enter your bank name for bank transfer payments.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Account Number</label>
+                    <input
+                      type="text"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.accountNumber}
+                      onChange={(e) => setProfileData({ ...profileData, accountNumber: e.target.value })}
+                      placeholder="1234567890"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Your bank account number for receiving payments.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Account Holder Name</label>
+                    <input
+                      type="text"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.accountHolderName}
+                      onChange={(e) => setProfileData({ ...profileData, accountHolderName: e.target.value })}
+                      placeholder="PT AraSari Food Indonesia"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      The name of the account holder.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">QRIS Image URL</label>
+                    <input
+                      type="url"
+                      className="w-full px-3 py-2 border rounded-md"
+                      value={profileData.qrisImageUrl}
+                      onChange={(e) => setProfileData({ ...profileData, qrisImageUrl: e.target.value })}
+                      placeholder="https://example.com/qris.png"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Enter QRIS image URL. If empty, QRIS option will be hidden.
+                    </p>
+                  </div>
+
+                  {profileData.qrisImageUrl && (
+                    <div className="flex items-center gap-3 p-3 border rounded-lg bg-muted/50">
+                      <img
+                        src={profileData.qrisImageUrl}
+                        alt="QRIS Preview"
+                        className="h-20 w-20 object-contain"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = 'none'
+                        }}
+                      />
+                      <span className="text-sm text-muted-foreground">QRIS Preview</span>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Enable COD</label>
+                      <p className="text-xs text-muted-foreground">
+                        Enable Cash On Delivery payment option
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setProfileData({ ...profileData, enableCod: !profileData.enableCod })}
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                        profileData.enableCod ? 'bg-green-600' : 'bg-gray-300'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                          profileData.enableCod ? 'translate-x-6' : 'translate-x-1'
+                        }`}
+                      />
+                    </button>
+                  </div>
+
                   {profileData.faviconUrl && (
                     <div className="flex items-center gap-3 p-3 border rounded-lg bg-muted/50">
                       <img
@@ -1183,15 +1376,39 @@ export default function Home() {
           </Card>
         )}
 
-        {adminSettings?.storeName && (
+        {adminSettings?.storeName && (adminSettings?.bankName || adminSettings?.qrisImageUrl || adminSettings?.enableCod) && (
           <Card>
             <CardContent className="p-6">
               <h3 className="font-semibold mb-3">Payment Methods</h3>
               <div className="flex flex-wrap gap-2">
-                <Badge variant="outline" className="text-sm">Cash</Badge>
-                <Badge variant="outline" className="text-sm">Bank Transfer</Badge>
-                <Badge variant="outline" className="text-sm">WhatsApp Order</Badge>
+                {adminSettings?.bankName && adminSettings?.accountNumber && (
+                  <Badge variant="outline" className="text-sm">Bank Transfer</Badge>
+                )}
+                {adminSettings?.qrisImageUrl && (
+                  <Badge variant="outline" className="text-sm">QRIS</Badge>
+                )}
+                {adminSettings?.enableCod && (
+                  <Badge variant="outline" className="text-sm">Cash on Delivery</Badge>
+                )}
               </div>
+
+              {/* Bank Transfer Details */}
+              {adminSettings?.bankName && adminSettings?.accountNumber && (
+                <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                  <p className="text-sm font-medium text-blue-900 mb-1">Bank Transfer</p>
+                  <p className="text-xs text-blue-700">
+                    {adminSettings.bankName} - {adminSettings.accountNumber}
+                    {adminSettings.accountHolderName && ` (${adminSettings.accountHolderName})`}
+                  </p>
+                </div>
+              )}
+
+              {/* QRIS Note */}
+              {adminSettings?.qrisImageUrl && (
+                <p className="text-xs text-muted-foreground mt-2">
+                  QRIS payment available at checkout
+                </p>
+              )}
             </CardContent>
           </Card>
         )}

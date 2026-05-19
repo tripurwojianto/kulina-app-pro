@@ -26,6 +26,11 @@ interface AdminAuthContextType {
     tiktokUrl?: string
     facebookUrl?: string
     youtubeUrl?: string
+    bankName?: string
+    accountNumber?: string
+    accountHolderName?: string
+    qrisImageUrl?: string
+    enableCod?: boolean
     plan?: string
   } | null
   refreshAdminSettings: () => Promise<void>
@@ -54,6 +59,11 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     tiktokUrl?: string
     facebookUrl?: string
     youtubeUrl?: string
+    bankName?: string
+    accountNumber?: string
+    accountHolderName?: string
+    qrisImageUrl?: string
+    enableCod?: boolean
     plan?: string
   } | null>(null)
 
