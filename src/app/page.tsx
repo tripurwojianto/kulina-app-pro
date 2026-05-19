@@ -1497,8 +1497,8 @@ export default function Home() {
                 {filteredProducts.map((product) => {
                   const cartItem = items.find(item => item.id === product.id)
                   return (
-                    <Card key={product.id} className="overflow-hidden">
-                      <div className="relative md:aspect-[4/3]">
+                    <Card key={product.id} className="overflow-hidden p-0">
+                      <div className="relative md:aspect-[4/3] w-full rounded-t-xl overflow-hidden">
                         <img
                           src={product.image}
                           alt={product.name}
