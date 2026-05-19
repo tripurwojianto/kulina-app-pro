@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useCartStore } from '@/store/cart'
 import { Menu as MenuIcon, Search, Clipboard, Store, Info, Instagram, Facebook, Youtube, Music, MapPin, Phone, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -19,6 +19,252 @@ interface Product {
   image: string
   category: string
   available: boolean
+}
+
+// Checkout View with smooth animation and sticky order summary
+const CheckoutView = () => {
+  const { setView } = useNavigation()
+  const { adminSettings } = useAdminAuth()
+  const { items, getTotalPrice } = useCartStore()
+  const [isAnimating, setIsAnimating] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  const formRef = React.useRef<HTMLFormElement>(null)
+
+  // Trigger animation on mount
+  useEffect(() => {
+    setMounted(true)
+    // Small delay to ensure smooth transition
+    const timer = setTimeout(() => {
+      setIsAnimating(true)
+    }, 50)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const { adminSettings: checkoutAdminSettings } = useAdminAuth()
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    address: '',
+    paymentMethod: ''
+  })
+  const [loading, setLoading] = useState(false)
+
+  // Set default payment method based on available options
+  useEffect(() => {
+    if (!formData.paymentMethod) {
+      if (checkoutAdminSettings?.enableCod) {
+        setFormData(prev => ({ ...prev, paymentMethod: 'cod' }))
+      } else if (checkoutAdminSettings?.bankName && checkoutAdminSettings?.accountNumber) {
+        setFormData(prev => ({ ...prev, paymentMethod: 'transfer' }))
+      } else if (checkoutAdminSettings?.qrisImageUrl) {
+        setFormData(prev => ({ ...prev, paymentMethod: 'qris' }))
+      }
+    }
+  }, [checkoutAdminSettings])
+
+  const availablePaymentMethods = [
+    ...(checkoutAdminSettings?.bankName && checkoutAdminSettings?.accountNumber ? [{ value: 'transfer', label: 'Bank Transfer' }] : []),
+    ...(checkoutAdminSettings?.qrisImageUrl ? [{ value: 'qris', label: 'QRIS' }] : []),
+    ...(checkoutAdminSettings?.enableCod ? [{ value: 'cod', label: 'Cash on Delivery' }] : [])
+  ]
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+
+    try {
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: formData.name,
+          customerPhone: formData.phone,
+          customerAddress: formData.address,
+          paymentMethod: formData.paymentMethod,
+          items
+        })
+      })
+
+      const data = await response.json()
+
+      if (data.success) {
+        window.location.href = data.whatsappUrl
+      } else {
+        alert(data.error)
+      }
+    } catch (error) {
+      console.error('Error:', error)
+      alert('Failed to process order')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div
+      className={`max-w-md mx-auto transition-all duration-300 ease-out ${
+        isAnimating
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 translate-y-5'
+      }`}
+    >
+      <Button
+        variant="ghost"
+        onClick={() => setView('products')}
+        className="mb-4"
+      >
+        ← Back to Products
+      </Button>
+
+      <Card>
+        <CardContent className="pt-6">
+          <h2 className="text-xl font-bold mb-4">Checkout</h2>
+          <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">Name *</label>
+              <input
+                type="text"
+                required
+                className="w-full px-3 py-2 border rounded-md"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">WhatsApp Number *</label>
+              <input
+                type="tel"
+                required
+                placeholder="628123456789"
+                className="w-full px-3 py-2 border rounded-md"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Delivery Address *</label>
+              <textarea
+                required
+                rows={3}
+                className="w-full px-3 py-2 border rounded-md"
+                value={formData.address}
+                onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+              />
+            </div>
+
+            {availablePaymentMethods.length > 0 && (
+              <div>
+                <label className="block text-sm font-medium mb-2">Payment Method *</label>
+                <select
+                  required
+                  className="w-full px-3 py-2 border rounded-md"
+                  value={formData.paymentMethod}
+                  onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
+                >
+                  {availablePaymentMethods.map(method => (
+                    <option key={method.value} value={method.value}>
+                      {method.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Bank Transfer Info */}
+            {formData.paymentMethod === 'transfer' && checkoutAdminSettings?.bankName && checkoutAdminSettings?.accountNumber && (
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 className="font-semibold text-sm mb-3 text-blue-900">Bank Transfer Details</h4>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between items-center">
+                    <span className="text-blue-700">Bank:</span>
+                    <span className="font-medium text-blue-900">{checkoutAdminSettings.bankName}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-blue-700">Account Number:</span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium text-blue-900">{checkoutAdminSettings.accountNumber}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(checkoutAdminSettings.accountNumber || '')
+                          alert('Account number copied!')
+                        }}
+                        className="text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-start">
+                    <span className="text-blue-700">Account Holder:</span>
+                    <span className="font-medium text-blue-900 text-right">{checkoutAdminSettings.accountHolderName || '-'}</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* QRIS Info */}
+            {formData.paymentMethod === 'qris' && checkoutAdminSettings?.qrisImageUrl && (
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                <h4 className="font-semibold text-sm mb-3 text-green-900">Scan QRIS</h4>
+                <img
+                  src={checkoutAdminSettings.qrisImageUrl}
+                  alt="QRIS Payment"
+                  className="mx-auto max-w-48 h-auto rounded-lg"
+                />
+                <p className="text-xs text-green-700 mt-2">
+                  Scan the QR code to complete payment
+                </p>
+              </div>
+            )}
+
+            {/* COD Info */}
+            {formData.paymentMethod === 'cod' && (
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <h4 className="font-semibold text-sm mb-2 text-yellow-900">Cash on Delivery</h4>
+                <p className="text-sm text-yellow-700">
+                  Please prepare the exact amount: <span className="font-bold">Rp{getTotalPrice().toLocaleString()}</span>
+                </p>
+              </div>
+            )}
+
+            {availablePaymentMethods.length === 0 && (
+              <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
+                <p className="text-sm text-red-700">
+                  No payment methods available. Please contact the administrator.
+                </p>
+              </div>
+            )}
+
+            {/* Spacer for sticky footer */}
+            <div className="h-24 md:hidden" />
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Sticky Order Summary - Mobile Only */}
+      <div className="fixed bottom-16 left-0 right-0 bg-white border-t shadow-[0_-4px_20px_rgba(0,0,0,0.08)] rounded-t-2xl p-4 md:hidden z-40">
+        <div className="max-w-md mx-auto">
+          <div className="flex justify-between items-center mb-3">
+            <span className="text-sm font-medium text-muted-foreground">Total</span>
+            <span className="text-lg font-bold text-green-600">Rp{getTotalPrice().toLocaleString()}</span>
+          </div>
+          <Button
+            type="button"
+            onClick={() => {
+              if (formRef.current) {
+                formRef.current.requestSubmit()
+              }
+            }}
+            disabled={loading || availablePaymentMethods.length === 0}
+            className="w-full bg-green-600 hover:bg-green-700 h-12 text-base font-semibold"
+          >
+            {loading ? 'Processing...' : 'Order via WhatsApp'}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default function Home() {
@@ -123,7 +369,7 @@ export default function Home() {
     }
 
     return (
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4 pb-32">
         <div>
           <label className="block text-sm font-medium mb-2">Name *</label>
           <input
@@ -239,20 +485,6 @@ export default function Home() {
             </p>
           </div>
         )}
-
-        <div className="border-t pt-4 mt-4">
-          <div className="flex justify-between text-lg font-bold mb-4">
-            <span>Total</span>
-            <span>Rp{getTotalPrice().toLocaleString()}</span>
-          </div>
-          <Button
-            type="submit"
-            disabled={loading || availablePaymentMethods.length === 0}
-            className="w-full bg-green-600 hover:bg-green-700"
-          >
-            {loading ? 'Processing...' : 'Order via WhatsApp'}
-          </Button>
-        </div>
       </form>
     )
   }
@@ -1567,21 +1799,7 @@ export default function Home() {
         )}
 
         {view === 'checkout' && (
-          <div className="max-w-md mx-auto">
-            <Button
-              variant="ghost"
-              onClick={() => setView('products')}
-              className="mb-4"
-            >
-              ← Back to Products
-            </Button>
-            <Card>
-              <CardContent className="pt-6">
-                <h2 className="text-xl font-bold mb-4">Checkout</h2>
-                <CheckoutForm />
-              </CardContent>
-            </Card>
-          </div>
+          <CheckoutView />
         )}
 
         {view === 'admin' && (
