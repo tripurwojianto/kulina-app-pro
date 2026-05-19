@@ -17,6 +17,7 @@ export function BottomNavigation() {
   const { items, getTotalItems } = useCartStore()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [cartOpen, setCartOpen] = useState(false)
 
   const handleAdminClick = () => {
     if (isAuthenticated) {
@@ -37,6 +38,11 @@ export function BottomNavigation() {
 
   const CartContent = () => {
     const { items, updateQuantity, removeFromCart, getTotalPrice } = useCartStore()
+
+    const handleProceedToCheckout = () => {
+      setCartOpen(false) // Close cart drawer
+      setView('checkout') // Navigate to checkout
+    }
 
     return (
       <div className="space-y-4">
@@ -92,7 +98,7 @@ export function BottomNavigation() {
                 <span>Rp{getTotalPrice().toLocaleString()}</span>
               </div>
               <button
-                onClick={() => setView('checkout')}
+                onClick={handleProceedToCheckout}
                 className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold"
               >
                 Proceed to Checkout
@@ -128,7 +134,7 @@ export function BottomNavigation() {
             <span className="text-xs mt-1">Search</span>
           </button>
 
-          <Sheet>
+          <Sheet open={cartOpen} onOpenChange={setCartOpen}>
             <SheetTrigger asChild>
               <button className="flex flex-col items-center justify-center w-full relative">
                 <div className="relative">

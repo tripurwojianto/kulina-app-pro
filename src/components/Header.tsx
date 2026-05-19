@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { useNavigation } from '@/contexts/NavigationContext'
 import { useCartStore } from '@/store/cart'
 import { useAdminAuth } from '@/contexts/AdminAuthContext'
@@ -12,9 +13,15 @@ export function Header() {
   const { view, setView } = useNavigation()
   const { items, getTotalItems } = useCartStore()
   const { isAuthenticated, showLoginModal, setShowLoginModal, adminSettings } = useAdminAuth()
+  const [cartOpen, setCartOpen] = useState(false)
 
   const CartContent = () => {
     const { items, updateQuantity, removeFromCart, getTotalPrice } = useCartStore()
+
+    const handleProceedToCheckout = () => {
+      setCartOpen(false) // Close cart drawer
+      setView('checkout') // Navigate to checkout
+    }
 
     return (
       <div className="space-y-4">
@@ -70,7 +77,7 @@ export function Header() {
                 <span>Rp{getTotalPrice().toLocaleString()}</span>
               </div>
               <button
-                onClick={() => setView('checkout')}
+                onClick={handleProceedToCheckout}
                 className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold"
               >
                 Proceed to Checkout
@@ -115,7 +122,7 @@ export function Header() {
               Home
             </Button>
 
-            <Sheet>
+            <Sheet open={cartOpen} onOpenChange={setCartOpen}>
               <SheetTrigger asChild>
                 <Button variant={view === 'checkout' || items.length > 0 ? 'default' : 'ghost'} className="gap-2 relative">
                   <ShoppingCart className="h-4 w-4" />
