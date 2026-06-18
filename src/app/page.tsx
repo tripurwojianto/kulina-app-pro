@@ -135,7 +135,7 @@ const CheckoutView = () => {
               <input
                 type="tel"
                 required
-                placeholder="628123456789"
+                placeholder="6288973641682"
                 className="w-full px-3 py-2 border rounded-md"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -506,10 +506,10 @@ export default function Home() {
 
     // Profile form state
     const [profileData, setProfileData] = useState({
-      storeName: adminSettings?.storeName || 'FoodOrder',
-      email: adminSettings?.email || 'admin@foodorder.com',
+      storeName: adminSettings?.storeName || 'KulinaFood',
+      email: adminSettings?.email || 'admin@kulina.biz.id',
       faviconUrl: adminSettings?.faviconUrl || '',
-      whatsappNumber: adminSettings?.whatsappNumber || '6288973266752',
+      whatsappNumber: adminSettings?.whatsappNumber || '6288973641682',
       tagline: adminSettings?.tagline || 'Delicious Food, Delivered Fast',
       primaryColor: adminSettings?.primaryColor || '#16a34a',
       fontColor: adminSettings?.fontColor || '#1f2937',
@@ -1147,7 +1147,7 @@ export default function Home() {
                       className="w-full px-3 py-2 border rounded-md"
                       value={profileData.accountHolderName}
                       onChange={(e) => setProfileData({ ...profileData, accountHolderName: e.target.value })}
-                      placeholder="PT AraSari Food Indonesia"
+                      placeholder="PT Kulina Food Indonesia"
                     />
                     <p className="text-xs text-muted-foreground mt-1">
                       The name of the account holder.
@@ -1676,7 +1676,7 @@ export default function Home() {
               />
             ) : null}
             <span className="text-lg font-bold text-green-600">
-              {adminSettings?.storeName || 'FoodOrder'}
+              {adminSettings?.storeName || 'KulinaFood'}
             </span>
           </div>
         </div>
@@ -1822,7 +1822,7 @@ export default function Home() {
               {/* Brand & Copyright */}
               <div>
                 <h3 className="text-lg font-bold text-green-600 mb-3">
-                  {adminSettings?.storeName || 'FoodOrder'}
+                  {adminSettings?.storeName || 'KulinaFood'}
                 </h3>
                 {adminSettings?.tagline && (
                   <p className="text-sm text-muted-foreground mb-4">
@@ -1878,7 +1878,7 @@ export default function Home() {
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground mt-4">
-                  © {new Date().getFullYear()} {adminSettings?.storeName || 'FoodOrder'}. All rights reserved.
+                  © {new Date().getFullYear()} {adminSettings?.storeName || 'KulinaFood'}. All rights reserved.
                 </p>
               </div>
 
